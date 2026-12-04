@@ -16,11 +16,11 @@ A short inspection turns that distinction into a clear launch plan. Identify the
 
 ## Read the image description as a deployment starting point
 
-The Glows.ai catalog includes Ollama framework images and Ollama with Open WebUI. It separately lists DeepSeek-R1 32B (Q4), DeepSeek-R1 70B (Q4), and DeepSeek-R1-Distill-Llama 70B. The selected entry determines what you should inspect after launch.
+The Glows.ai catalog includes Ollama framework images and Ollama with Open WebUI. It separately lists DeepSeek-R1 32B_Q4 and DeepSeek-R1 70B_Q4, plus APMIC PrivAI R1-Distill (70B), which runs DeepSeek-R1-Distill-Llama-70B and appears under H100. The selected entry determines what you should inspect after launch.
 
 Choose an Ollama image when you want that runtime and its model-management workflow. Choose a DeepSeek application image when its listed model and software match your intended task, then verify which serving engine it uses. A DeepSeek label alone does not establish Ollama compatibility or a particular API format.
 
-The catalog provides environment descriptions, rather than a compatibility test for every GPU. Check the exact image, available hardware, and model requirements together. Glows.ai supports SSH for inspecting and managing an instance; other tools depend on the selected image.
+The catalog provides environment descriptions, rather than a compatibility test for every GPU. Check the exact image, available hardware, and model requirements together. For example, in Ollama's 4-bit (Q4_K_M) builds, the 32B model's weights are about 20 GB, which fits a 24GB RTX 4090 with room for a modest context. The 70B model's weights are about 43 GB, more than one 24GB card holds, so choose a 48GB or 80GB GPU such as RTX 6000 Ada, L40S or A100, or set Unit Qty to 2 for two RTX 4090s. Glows.ai supports SSH for inspecting and managing an instance; other tools depend on the selected image.
 
 ## 1. Inspect the runtime and connected server
 
@@ -50,7 +50,7 @@ If the CLI cannot reach a server, inspect the service status, logs, and connecti
 
 Quantization is another distinction. A Q4 label describes a reduced-precision weight representation; it does not tell you everything about the model's architecture, serving engine, context capacity, or quality on your task. Distillation and quantization can both apply to the same deployment.
 
-For a reproducible setup, write down the complete model identifier, parameter scale, base family when relevant, quantization, and serving engine. Inspect the model card and license as well. These entries identify specific 32B and 70B deployments; they do not list the full-size R1 model.
+For a reproducible setup, write down the complete model identifier, parameter scale, base family when relevant, quantization, and serving engine. Inspect the model card and license as well. All of these entries are distilled models: the 32B is based on Qwen and the 70B entries on Llama. None of them is the full-size R1 model.
 
 ## 3. Pull a model only when the inventory requires it
 
@@ -80,7 +80,7 @@ For self-hosted LLM APIs, extend the check to simultaneous requests, time to fir
 
 ## 5. Protect the service before connecting an application
 
-First validate access through your controlled development connection. Before exposing an HTTP service, confirm its listening address, port mapping, authentication, and network access restrictions. An API key field in a client library does not prove that the server validates that key.
+First check the instance's Access tab to see which ports are already open; some Ollama images, such as Gemma4 31B Q4, open port 11434 by default. Validate access through an SSH tunnel, for example by adding `-L 11434:localhost:11434` to the SSH Command from that tab. Ollama's API has no built-in authentication, so before exposing it, put an authenticating proxy in front of it and, if you use a Glows.ai Bind IP, restrict access with its IP ACL rules. An API key field in a client library does not prove that the server validates that key.
 
 Keep model-service URLs and secrets out of public notebooks and screenshots. If a request fails, separate connection errors from model-loading errors: service reachability, successful authentication, and a completed model response are three different checks.
 
@@ -88,9 +88,9 @@ Verify the API features your application uses. An OpenAI-compatible interface ca
 
 ## 6. Make cost and recovery explicit
 
-Glows.ai bills instance GPU compute per second. Downloads, startup, troubleshooting, and idle serving can all occupy billable instance time. Model unloading frees runtime memory; it does not establish that instance billing has stopped. Use the resource's actual billing state when closing the session.
+Glows.ai bills instance GPU compute per second, so you pay only while the instance runs, including downloads, startup, troubleshooting and idle serving. Unloading a model frees memory but leaves the instance billing; release the instance to stop the charge, from the console or with the SDK API.
 
-Save the exact image and model identifiers, runtime configuration, dependency versions, and a small validation request. Confirm storage and lifecycle behavior before stopping or replacing the resource. A model listed by a remote server is not a backup of its weights.
+Save the exact image and model identifiers, runtime configuration, dependency versions, and a small validation request. To avoid downloading large weights again, mount Datadrive when you create the instance, set Ollama's model directory (`OLLAMA_MODELS`) to a folder on it and restart Ollama; Datadrive keeps files after the instance is released. Save the configured environment as a Snapshot. Datadrive and Snapshots have their own storage charges. A model listed by a remote server is not a backup of its weights.
 
 The result should be a deployment you can explain: which image supplies the runtime, which server holds the model, which hardware runs it, and how an authenticated application reaches it. Start there, then grow the context and request load with evidence from your own workload.
 
