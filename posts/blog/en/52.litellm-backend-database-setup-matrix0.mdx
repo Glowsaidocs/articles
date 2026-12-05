@@ -26,13 +26,13 @@ Matrix0 also includes pgvector for applications that use vector storage and retr
 
 Open the Matrix0 service portal and sign in through the Glows.ai account system. Select Create Project, enter the project's name and description, and create the project.
 
-Next, prepare the Glows.ai instance used with the database connection. The current Matrix0 guide uses Bind IP mode. In the Matrix0 project, open Instance → Bind Instance and choose the prepared instance.
+Next, prepare the Glows.ai instance that will connect to the database. Matrix0 currently works only in Bind IP mode, so when creating the instance, click Bind under Bind Public IP Address to attach a static IP. Then, in the Matrix0 project, open Instance → Bind Instance and choose that instance.
 
 After binding, use the connection information supplied by the interface: host, port, user, password and database. These issued details identify the database for the deployment and provide the values used in the gateway's connection string.
 
 ## 2. Prepare the LiteLLM application environment
 
-The official walkthrough uses a Docker-capable CPU instance to run LiteLLM. This gives the gateway its own application environment while Matrix0 provides the database service.
+The official walkthrough runs LiteLLM on a CPU VM with the Ubuntu 24.04 Docker NV580 image, which already includes Docker. This gives the gateway its own application environment while Matrix0 provides the database service.
 
 Organize the deployment into the three files described in the guide:
 
@@ -54,7 +54,7 @@ DATABASE_URL=REPLACE_WITH_YOUR_MATRIX0_CONNECTION_STRING
 STORE_MODEL_IN_DB=True
 ```
 
-Replace both placeholders before starting the service. Build the database connection string from the host, port, user, password and database issued for the bound environment. Store the master key and database credential using the project's secret-management process.
+Replace both placeholders before starting the service. Build the database connection string from the host, port, user, password and database issued for the bound environment, in the form `postgresql://USER:PASSWORD@HOST:PORT/DATABASE`; if the password contains special characters such as `@` or `/`, URL-encode them. Store the master key and database credential using the project's secret-management process.
 
 The documented DATABASE_URL setting connects LiteLLM to Matrix0. STORE_MODEL_IN_DB=True enables the database-backed model-configuration path shown in the official walkthrough.
 
@@ -81,7 +81,7 @@ docker logs -f litellm-gateway
 
 The documentation explains that LiteLLM connects through DATABASE_URL and initializes the associated database tables. Review the startup log, then inspect the database tables and gateway interface as described in the guide.
 
-Glows.ai's walkthrough also covers accessing the LiteLLM WebUI through the instance's port-binding workflow. Configure access for authorized users and manage the gateway key alongside the application's other credentials.
+Glows.ai's walkthrough also covers opening the LiteLLM WebUI through New Port Binding, which maps the service port (4001 in the guide) to a port on your Bind IP. Because the WebUI is then reachable from the internet, use the Bind IP's IP ACL rules to allow only your team's addresses, and manage the gateway key alongside the application's other credentials.
 
 ## 5. Organize persistent gateway configuration
 

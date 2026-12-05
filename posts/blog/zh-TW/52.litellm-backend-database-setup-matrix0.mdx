@@ -26,13 +26,13 @@ Matrix0 也包含 pgvector，供需要向量儲存與檢索的應用程式使用
 
 開啟 Matrix0 服務入口，透過 Glows.ai 帳號系統登入。選擇 Create Project，輸入專案名稱與說明，然後建立專案。
 
-接著準備要用於資料庫連線的 Glows.ai 實例。目前的 Matrix0 指南使用 Bind IP 模式。在 Matrix0 專案中，開啟 Instance → Bind Instance，並選擇準備好的實例。
+接著準備要連線資料庫的 Glows.ai 實例。Matrix0 目前只支援 Bind IP 模式，建立實例時要在 Bind Public IP Address 按 Bind，綁定固定 IP。接著在 Matrix0 專案中開啟 Instance → Bind Instance，選擇這台實例。
 
 綁定後，使用介面提供的連線資訊：host、port、user、password 與 database。這些配發的資訊用來識別部署所使用的資料庫，並提供閘道連線字串所需的值。
 
 ## 2. 準備 LiteLLM 應用環境
 
-官方教學使用可執行 Docker 的 CPU 實例來運行 LiteLLM。閘道因此擁有獨立的應用環境，而資料庫服務由 Matrix0 提供。
+官方教學用 CPU 的 VM 實例搭配 Ubuntu 24.04 Docker NV580 映像來運行 LiteLLM，映像已內建 Docker。閘道因此擁有獨立的應用環境，而資料庫服務由 Matrix0 提供。
 
 按照指南，將部署整理為以下三個檔案：
 
@@ -54,7 +54,7 @@ DATABASE_URL=REPLACE_WITH_YOUR_MATRIX0_CONNECTION_STRING
 STORE_MODEL_IN_DB=True
 ```
 
-啟動服務前，請替換兩個預留值。使用綁定環境配發的 host、port、user、password 與 database 組成資料庫連線字串。依專案的機密管理流程保存主金鑰與資料庫憑證。
+啟動服務前，請替換兩個預留值。使用綁定環境配發的 host、port、user、password 與 database 組成資料庫連線字串，格式為 `postgresql://USER:PASSWORD@HOST:PORT/DATABASE`；密碼如果有 `@`、`/` 這類特殊字元，要先做 URL 編碼。依專案的機密管理流程保存主金鑰與資料庫憑證。
 
 文件中的 DATABASE_URL 設定將 LiteLLM 連接至 Matrix0。STORE_MODEL_IN_DB=True 則啟用官方教學所示、以資料庫保存模型設定的方式。
 
@@ -66,7 +66,7 @@ general_settings:
   store_model_in_db: true
 ```
 
-這樣可將閘道主金鑰保留在環境變數中，並明確將資料庫支援的模型設定納入部署。
+這樣可將閘道主金鑰保留在環境變數中，並明確讓模型設定存在資料庫裡。
 
 ## 4. 使用文件中的 Docker 啟動流程
 
@@ -81,7 +81,7 @@ docker logs -f litellm-gateway
 
 文件說明 LiteLLM 會透過 DATABASE_URL 連線，並初始化相關資料表。查看啟動日誌後，再按照指南檢查資料表與閘道介面。
 
-Glows.ai 的教學也涵蓋透過實例的連接埠綁定流程存取 LiteLLM WebUI。請為已授權的使用者設定存取權限，並將閘道金鑰與應用程式的其他憑證一併管理。
+Glows.ai 的教學也說明如何透過 New Port Binding 開啟 LiteLLM WebUI，把服務的 port（指南中是 4001）對應到 Bind IP 上的 port。WebUI 這樣就能從網路上連到，建議用 Bind IP 的 IP ACL 規則只允許團隊的 IP，並將閘道金鑰與應用程式的其他憑證一併管理。
 
 ## 5. 管理持久化的閘道設定
 
