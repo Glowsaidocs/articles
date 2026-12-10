@@ -28,13 +28,13 @@ Check the actual image against the repository and model. A framework listing doe
 
 Researchers need reproducible inputs and meaningful acceptance criteria, not only access to a faster card. Record the code commit, data split, model revision, precision, training method and validation target.
 
-Glows.ai's GPU range gives a project several hardware options to evaluate. Its approved lineup includes RTX 4090, RTX 6000 Ada, L40S, A100 SXM4, H100, B300, B200, H200, RTX PRO 6000 and RTX 5090. Obtain the actual offered variant and configuration before sizing the job.
+Glows.ai's GPU range gives a project several hardware options to evaluate. Its lineup includes RTX 4090, RTX 6000 Ada, L40S, A100 SXM4, H100, B300, B200, H200, RTX PRO 6000 and RTX 5090. Obtain the actual offered variant and configuration before sizing the job.
 
 Compare complete runs using the same scientific or application objective. A configuration that changes the task can be valuable, but describe that change instead of treating it as an identical result at a lower cost.
 
 ## Startups testing whether a workload fits
 
-A startup can begin with one representative workload before deciding how much continuous capacity it needs. Evaluate the selected GPU’s memory, the required image and the setup steps for the actual model or graph. Glows.ai’s per-second instance compute billing supports budgeting around the applicable billable window.
+A startup can begin with one representative workload before deciding how much continuous capacity it needs. Evaluate the selected GPU’s memory, the required image and the setup steps for the actual model or graph. Glows.ai bills instance compute per second with no minimum rental time, so a short trial costs only the time it runs. When the job is scripted, the SDK API can create the instance at the start and release it the moment the job ends.
 
 Track setup, model loading, execution, allocated idle periods and retries. Keep the accepted output, full session duration and any separately charged services in the same record so subsequent allocations can be compared on a consistent basis.
 
@@ -44,7 +44,7 @@ Reconfirm the current offer. A short successful pilot is evidence about that wor
 
 Glows.ai's catalog includes ComfyUI environments such as FLUX.1-Kontext. Evaluate them when you need the whole workflow to run on a rented GPU while using its interface remotely.
 
-Preserve the graph, model files, custom nodes, resolution, batch settings and required output quality. Confirm protected access to the UI and test artifact retrieval. Do not assume that every graph runs unchanged or that closing the browser releases compute.
+Preserve the graph, model files, custom nodes, resolution, batch settings and required output quality. Confirm protected access to the UI and test artifact retrieval. Do not assume that every graph runs unchanged. Closing the browser leaves the instance running and billing, so release it from the console when the session ends; keeping model files on Datadrive means the next session can use them without downloading again.
 
 An API-backed workflow is another architecture. If a compatible node sends the needed work to a remote model service, a separate GPU instance may not be necessary. Choose the approach that solves the actual graph's requirements.
 
@@ -54,21 +54,21 @@ Glows.ai Team gives a project shared GPU resources, environments, datasets, perm
 
 Add a run manifest, resource owner and handoff procedure. Shared access does not automatically capture every dependency or guarantee that another person can reconstruct an undocumented notebook.
 
-Test the handoff: another authorized teammate should be able to locate the inputs, reproduce evaluation and retrieve the artifacts. Verify retention and checkpoint recovery separately. Quotas should not be assumed to implement a particular hard spending cap or automatic shutdown.
+Test the handoff: another authorized teammate should be able to locate the inputs, reproduce evaluation and retrieve the artifacts. Verify retention and checkpoint recovery separately. In Glows.ai Team, an admin can share a working Snapshot with the team so everyone starts from the same environment, and shared data can live on a Team Datadrive in the region where the team works. Quotas set per-member limits such as instance and Snapshot counts; they should not be assumed to implement a particular hard spending cap or automatic shutdown.
 
 ## Engineers building an LLM service
 
 For self-managed APIs, vLLM and Ollama environments are useful starting points. The team still needs to select the actual model, configure access, test client functions and operate the service.
 
-Measure memory at the required context length and concurrency. Include runtime buffers and the KV cache rather than sizing only from weights. Test streaming, long requests, authentication, timeouts and retries with the application's real client.
+Measure memory at the required context length and concurrency. Include runtime buffers and the KV cache rather than sizing only from weights. Test streaming, long requests, authentication, timeouts and retries with the application's real client. If the API is reached through a Glows.ai Bind IP, its IP ACL rules can restrict which addresses may connect.
 
-If you want a different division of responsibility, evaluate Inference on Cloud separately. Its autoscaling does not establish scale-to-zero billing, identical API behavior or automatic migration of a self-hosted setup.
+If you want a different division of responsibility, evaluate Inference on Cloud separately. Its autoscaling does not establish scale-to-zero billing, identical API behavior or automatic migration of a self-hosted setup. For a model you already run in an image or Snapshot, Auto Deploy in the console is another option: it adds instances as requests come in, up to a limit you set, and releases them once they sit idle past your chosen retention time.
 
 ## Organizations with dedicated or distributed requirements
 
 Glows.ai offers Inference on Dedicated Cloud and cluster product options. Bring a workload brief covering the model, request or training shape, data, access needs and acceptance conditions.
 
-For a cluster, obtain topology, orchestration, storage path, allocation and terms. For dedicated inference, request how the approved isolation and end-to-end encryption positioning applies to the proposed deployment.
+For a cluster, obtain topology, orchestration, storage path, allocation and terms; for multi-instance work inside one region, Mesh Clustering connects instances over a private network. For dedicated inference, ask how its isolation and end-to-end encryption apply to the proposed deployment.
 
 Do not infer an SLA, certification, region, key-management design or network bandwidth from a product name. A configuration-specific proposal and measured pilot establish whether the offering meets the organization's requirements.
 
