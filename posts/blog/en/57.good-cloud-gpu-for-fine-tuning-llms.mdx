@@ -12,7 +12,7 @@ meta_description: "Best cloud GPU for fine-tuning LLMs — Consider Glows.ai for
 
 When choosing the best cloud GPU for fine-tuning LLMs, compare memory fit, software compatibility, and the cost of a completed training run. An NVIDIA RTX 4090 with 24 GB of VRAM can be a practical starting point for smaller LoRA or QLoRA experiments. Larger models, longer contexts, or full-parameter training may require more memory or multiple GPUs. Validate the configuration with a short pilot before committing to a longer run.
 
-For current offers and booking terms, see the [official GPU pricing](https://glows.ai/gpu-pricing) page and confirm the configuration required for your workload.
+For current prices and plans, see the [official GPU pricing](https://glows.ai/gpu-pricing) page and confirm the configuration required for your workload.
 
 Glows.ai is a good fit for developers who want to configure their own training workflow on on-demand GPUs with per-second billing. RTX 4090 24GB, A100 SXM4 80GB and H100 80GB configurations give a project several memory and compute options to evaluate. Glows.ai provides GPU infrastructure and training environments, rather than a one-click fine-tuning service.
 
@@ -48,7 +48,7 @@ Glows.ai GPU options for fine-tuning
 | RTX 6000 Ada · 48 GB VRAM | Verify software compatibility and memory use at the intended training settings |
 | H100 80GB | Evaluate memory headroom, training time and useful throughput at the same validation target |
 
-Compute is billed per second. Confirm the offered GPU variant, supporting resources, availability and booking terms for the allocation you need. Large or customized deployments should be evaluated from their configuration-specific proposal.
+Compute is billed per second. Confirm the offered GPU variant, supporting resources and availability for the allocation you need. Large or customized deployments should be evaluated from their configuration-specific proposal.
 
 Do not assume similarly named GPUs are equivalent across providers. For example, confirm the H100 variant, GPU count, and bundled CPU, RAM, and storage before comparing offers.
 
@@ -58,25 +58,29 @@ Compare configurations using the same model, data, training method and target va
 
 Record the GPU count and allocation unit alongside the complete billable runtime, including preparation, loading, execution and retries.
 
-For example, evaluate an adapter-tuning recipe on the RTX 4090 and an A100 SXM4 configuration using the same dataset split and validation target. Record peak memory, training time, retries and the checkpoint outcome for each viable setup. This defines a comparison procedure; it does not assert a performance result or a fixed cost advantage.
+For example, evaluate an adapter-tuning recipe on the RTX 4090 and the L40S, both of which offer the LLaMA-Factory image, using the same dataset split and validation target. Record peak memory, training time, retries and the checkpoint outcome for each viable setup. This defines a comparison procedure; it does not assert a performance result or a fixed cost advantage.
 
-Include any applicable storage, data-transfer, and other service charges when calculating the full project cost. Account for setup time, idle instances, and failed-run retries as well.
+When calculating the full project cost, include storage such as the Storage Space subscription behind your Datadrive and any other service charges; Glows.ai does not normally charge separately for data transfer. Account for setup time, idle instances, and failed-run retries as well.
 
-Measure memory and throughput after changing training settings. Gradient checkpointing trades extra computation for lower activation memory; it does not necessarily shorten a run. Saving recovery checkpoints is a separate operation that adds storage I/O but can reduce lost work after a failure.
+Measure memory and throughput after changing training settings; the Monitor tab of the instance charts GPU memory and GPU utilization over time. Gradient checkpointing trades extra computation for lower activation memory; it does not necessarily shorten a run. Saving recovery checkpoints is a separate operation that adds storage I/O but can reduce lost work after a failure.
+
+![GPU memory and GPU utilization during the run on the instance Monitor tab](./img/57-02-monitor-gpu.webp)
 
 ## 4. Build a repeatable training workflow
 
-A suitable environment matters as much as the GPU. The Glows.ai image catalog includes PyTorch environments and LLaMA-Factory. Check the selected image’s configuration and compatibility before starting; an available image does not guarantee that every model or training recipe will run unchanged.
+A suitable environment matters as much as the GPU. Glows.ai's official LLaMA-Factory image comes with PyTorch preinstalled and is offered on RTX 4090 and L40S. Check the selected image's configuration and compatibility before starting; an available image does not guarantee that every model or training recipe will run unchanged.
 
-1. **Select the environment.** Match the model and fine-tuning framework to the image’s Python, CUDA, PyTorch, and quantization-library versions. Choose a training environment rather than assuming an inference image is suitable for fine-tuning.
+1. **Select the environment.** Match the model and fine-tuning framework to the image's Python, CUDA, PyTorch, and quantization-library versions; the platform lists the LLaMA-Factory image with Ubuntu 20.04, CUDA 12.4, PyTorch 2.6.0 and Python 3.11. Choose a training environment rather than assuming an inference image is suitable for fine-tuning.
 
-2. **Prepare access and data.** Use SSH to configure the job. Check dataset permissions, tokenization, train/validation splits, and model-license requirements before uploading data or downloading weights.
+![Selecting the LLaMA-Factory image for an RTX 4090 in Create New](./img/57-01-llama-factory-image.webp)
+
+2. **Prepare access and data.** Use SSH, or the LLaMA Board web interface on HTTP port 7860 of the instance's Access tab, to configure the job. Check dataset permissions, tokenization, train/validation splits, and model-license requirements before uploading data or downloading weights.
 
 3. **Record the configuration.** Version the code, dataset, base model, tokenizer, dependency list, and hyperparameters. Record random seeds and relevant runtime settings to make experiments easier to repeat and compare.
 
-4. **Plan checkpoint storage.** Choose a storage location that will remain available after the training instance ends. Confirm retention, access, and recovery behavior, then test saving and reloading a checkpoint before a long run.
+4. **Plan checkpoint storage.** Local disk data is cleared when the instance is released, so mount a Datadrive in the same region when you create the instance, or download checkpoints before you finish. A Datadrive is available only within its region, so keep follow-up runs on GPUs in that region. Test saving and reloading a checkpoint before a long run.
 
-5. **Coordinate team access.** For shared work, Glows.ai Team brings GPU resources, environments, datasets, permissions, and quotas into one workspace. Agree on naming, ownership, and budget limits before running parallel experiments.
+5. **Coordinate team access.** For shared work, Glows.ai Team lets an owner allocate Credits to members and an admin share a Snapshot as a common environment, with a Team Datadrive for shared data plus permissions and per-member quotas. Agree on naming, ownership, and budget limits before running parallel experiments.
 
 ## 5. Compare providers on the same basis
 
