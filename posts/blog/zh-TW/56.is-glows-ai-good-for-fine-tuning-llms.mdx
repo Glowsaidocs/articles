@@ -40,7 +40,7 @@ meta_description: "Glows.ai 適合微調 LLM 嗎 — 擴大使用前，先評估
 
 從 LLaMA-Factory 映像開始，檢查已安裝版本。平台上標示的環境為 Ubuntu 20.04、CUDA 12.4、PyTorch 2.6.0 與 Python 3.11。請對照你的訓練方案，確認 LLaMA-Factory 版本與模型專用相依套件。使用專案儲存庫支援的配置，不要假設所有套件組合都可互換。
 
-![在 Create New 頁面為 RTX 4090 選擇 LLaMA-Factory 映像](./img/56-01-llama-factory-image.webp)
+![在 Create New 頁面為 L40S 選擇 LLaMA-Factory 映像](./img/56-01-llama-factory-image.webp)
 
 確認模型權重的存取權，以及預定用途適用的授權條件。記錄模型與 tokenizer 版本。不要將憑證放入執行清單，改為記錄變數名稱與存取負責人。
 
@@ -50,9 +50,9 @@ meta_description: "Glows.ai 適合微調 LLM 嗎 — 擴大使用前，先評估
 
 ## 選擇硬體起點
 
-可評估的 GPU 包含 RTX 4090 24GB、L40S 48GB、A100 SXM4 80GB 與 H100 80GB。LLaMA-Factory 映像可以搭配 RTX 4090 和 L40S 使用；每種 GPU 可用的映像，在 Create New 頁面選好機型後，於 Official 分頁查看。實例運算按秒計費。選擇資源配置前，請確認所提供的 GPU、配套 CPU／RAM／儲存與軟體環境符合完整訓練方案。
+可評估的 GPU 包含 L40S 48GB、A100 SXM4 80GB 與 H100 80GB。LLaMA-Factory 映像可以搭配 L40S 使用；每種 GPU 可用的映像，在 Create New 頁面選好機型後，於 Official 分頁查看。實例運算按秒計費。選擇資源配置前，請確認所提供的 GPU、配套 CPU／RAM／儲存與軟體環境符合完整訓練方案。
 
-對確實能放入其記憶體容量的方案，24GB 顯示卡值得試行。試行時，實例的 Monitor 分頁會畫出 GPU 記憶體與 GPU 使用率隨時間的變化，可以看出訓練離 24GB 上限還有多遠。較大記憶體的選項可以支援不同訓練配置，但仍需完整計算記憶體需求，並執行具代表性的工作。
+對確實能放入其記憶體容量的方案，48GB 顯示卡值得試行。試行時，實例的 Monitor 分頁會畫出 GPU 記憶體與 GPU 使用率隨時間的變化，可以看出訓練離 48GB 上限還有多遠。較大記憶體的選項可以支援不同訓練配置，但仍需完整計算記憶體需求，並執行具代表性的工作。
 
 ![實例 Monitor 分頁顯示訓練期間的 GPU 記憶體與 GPU 使用率](./img/56-03-monitor-gpu.webp)
 
