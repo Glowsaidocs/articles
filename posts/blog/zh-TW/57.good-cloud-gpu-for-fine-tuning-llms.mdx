@@ -64,7 +64,7 @@ Glows.ai 的微調 GPU 選項
 
 變更訓練設定後，請量測記憶體與吞吐量；實例的 Monitor 分頁會畫出 GPU 記憶體與 GPU 使用率隨時間的變化。梯度檢查點以額外計算換取較低的活化值記憶體需求，不一定會縮短執行時間。儲存復原用檢查點是另一項操作，會增加儲存 I/O，但可減少失敗後損失的工作。
 
-![實例 Monitor 分頁顯示訓練期間的 GPU 記憶體與 GPU 使用率](./img/57-02-monitor-gpu.webp)
+![實例 Monitor 分頁顯示訓練期間的 GPU 記憶體與 GPU 使用率](../../img/57-02-monitor-gpu.webp)
 
 ## 4. 建立可重現的訓練流程
 
@@ -72,7 +72,7 @@ Glows.ai 的微調 GPU 選項
 
 1. **選擇環境。** 將模型與微調框架，對照映像的 Python、CUDA、PyTorch 與量化套件版本；平台上 LLaMA-Factory 映像標示的環境為 Ubuntu 20.04、CUDA 12.4、PyTorch 2.6.0 與 Python 3.11。請選擇訓練環境，不要假設推論映像適合微調。
 
-![在 Create New 頁面為 L40S 選擇 LLaMA-Factory 映像](./img/57-01-llama-factory-image.webp)
+![在 Create New 頁面為 L40S 選擇 LLaMA-Factory 映像](../../img/57-01-llama-factory-image.webp)
 
 2. **準備存取與資料。** 使用 SSH，或實例 Access 分頁 HTTP Port 7860 的 LLaMA Board 網頁介面設定工作。上傳資料或下載權重前，請檢查資料集權限、token 化處理、訓練／驗證切分與模型授權要求。
 
