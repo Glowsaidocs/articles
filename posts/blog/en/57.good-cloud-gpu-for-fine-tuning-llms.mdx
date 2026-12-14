@@ -64,7 +64,7 @@ When calculating the full project cost, include storage such as the Storage Spac
 
 Measure memory and throughput after changing training settings; the Monitor tab of the instance charts GPU memory and GPU utilization over time. Gradient checkpointing trades extra computation for lower activation memory; it does not necessarily shorten a run. Saving recovery checkpoints is a separate operation that adds storage I/O but can reduce lost work after a failure.
 
-![GPU memory and GPU utilization during the run on the instance Monitor tab](../../img/57-02-monitor-gpu.webp)
+![GPU memory and GPU utilization during the run on the instance Monitor tab](../../img/artilce-images/57-02-monitor-gpu.webp)
 
 ## 4. Build a repeatable training workflow
 
@@ -72,7 +72,7 @@ A suitable environment matters as much as the GPU. Glows.ai's official LLaMA-Fac
 
 1. **Select the environment.** Match the model and fine-tuning framework to the image's Python, CUDA, PyTorch, and quantization-library versions; the platform lists the LLaMA-Factory image with Ubuntu 20.04, CUDA 12.4, PyTorch 2.6.0 and Python 3.11. Choose a training environment rather than assuming an inference image is suitable for fine-tuning.
 
-![Selecting the LLaMA-Factory image for an L40S in Create New](../../img/57-01-llama-factory-image.webp)
+![Selecting the LLaMA-Factory image for an L40S in Create New](../../img/artilce-images/57-01-llama-factory-image.webp)
 
 2. **Prepare access and data.** Use SSH, or the LLaMA Board web interface on HTTP port 7860 of the instance's Access tab, to configure the job. Check dataset permissions, tokenization, train/validation splits, and model-license requirements before uploading data or downloading weights.
 
