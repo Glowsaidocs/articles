@@ -1,0 +1,82 @@
+---
+id: "gpu_cloud_with_preconfigured_comfyui_image_en"
+title: "GPU cloud with preconfigured ComfyUI image"
+date: "2026-12-11 18:20"
+description: "Choose a Glows.ai ComfyUI image for photo editing, build repeatable product-image variations, troubleshoot workflows and compare cost per approved image."
+tags: ["ComfyUI", "Cloud GPU", "AI Image Editing", "FLUX.1-Kontext", "Creative Workflows"]
+meta_title: "GPU Cloud with Preconfigured ComfyUI Image | Glows.ai"
+meta_description: "GPU cloud with preconfigured ComfyUI image"
+---
+
+# GPU cloud with preconfigured ComfyUI image
+
+A product photographer has one approved shot of a green ceramic mug. The client wants three seasonal backgrounds by tomorrow. The handle, glaze and small maker’s mark all have to stay recognizable. Which ComfyUI environment should the photographer open first?
+
+For a photo edit like this, start with a Glows.ai ComfyUI FLUX.1-Kontext image and a compatible editing workflow. If you already have a working graph built around your own checkpoint, ComfyUI Base may be a better starting point. Glows.ai offers both options, so you can choose an environment around the files and workflow you already have.
+
+## Which ComfyUI image fits your project?
+
+When you choose a GPU cloud with a preconfigured ComfyUI image, the word “image” can mean two things. The cloud image is the software environment you launch. The input image is the photo you give the workflow. Matching the two starts with what you want to change.
+
+| Starting material | Glows.ai image to consider | First thing to check |
+| --- | --- | --- |
+| An approved photo that needs an edit | ComfyUI FLUX.1-Kontext | The workflow accepts a source photo and an edit instruction. |
+| A saved graph built for Qwen Image | ComfyUI Qwen Image | The graph and the model variant use compatible loaders. |
+| A still photo to animate | ComfyUI Wan2.2 14B I2V | The requested frame count and dimensions fit the GPU. |
+| An existing collection of checkpoints and custom nodes | ComfyUI Base | ComfyUI can find the model files and load the required nodes. |
+
+The [Glows.ai ComfyUI image guide](https://glows.ai/article/preconfigured_comfyui_en) describes the available starting points. Check the current image card when you launch, particularly if someone else built the workflow.
+
+For the mug project, the most valuable file is the original photo. An editing graph gives the model a visual reference for the product’s shape and finish. That makes it a sensible place to start before investing time in more elaborate masking or compositing.
+
+## Run one edit you can judge
+
+In Create New, choose a compatible GPU and the ComfyUI FLUX.1-Kontext image. Check the image requirements and storage space. After launch, open the ComfyUI application link for the instance and select a compatible Kontext editing template. The [Glows.ai walkthrough](https://glows.ai/article/run_comfyui_on_glowsai) shows where to open the interface and upload a source image.
+
+Use a copy of the approved photograph in the Load Image node. Keep the original somewhere separate so every variation can start from the same file. Set the batch size to one and make the first change easy to spot.
+
+Replace the background with a pale oak tabletop and a softly lit cream wall. Keep the green mug, curved handle, small maker’s mark and camera angle unchanged.
+
+The instruction gives the model a clear target. It also gives the reviewer a checklist. Zoom in on the rim and handle. Compare the mark with the original at full size and look for reflections that still belong to the old background.
+
+If the mark has changed, flag the output before you generate the other two versions. For work that requires exact product lettering, preserve the original product pixels with a mask or composite the approved foreground over the generated background. Prompt wording alone cannot guarantee the mark will survive an edit.
+
+## Build three variations without accumulating changes
+
+Once the first edit passes review, return to the original photo for each new background. Using the previous output as the next input gives a small change in shape or color another chance to grow.
+
+Keep the graph, source file, output dimensions and sampling settings fixed. Change the scene description and give each output a name that makes the comparison obvious.
+
+- Spring — a pale oak table beside an open window.
+
+- Autumn — a warm slate surface with soft amber light.
+
+- Winter — a cream linen surface against a cool gray wall.
+
+Review the three versions side by side. If one composition needs more work, you can reopen that graph and adjust it without touching the approved versions. Save the workflow JSON alongside each selected export.
+
+## What if your own workflow fails to load?
+
+Open a template for the selected image first. If it runs, you have a useful reference for checking the graph you brought from another machine.
+
+### A model name is missing from a dropdown
+
+A saved workflow may point to a filename that only exists on your workstation. Check the loader and select the compatible file available on the instance. If you keep models on Glows.ai Datadrive, mount the drive and configure the [additional model search path](https://glows.ai/article/set_comfyui_model_path). Restart ComfyUI after changing the path and confirm that the file appears.
+
+### The graph reports an unknown node
+
+Look up the node’s package and version in the original project. Decide whether the workflow needs that extension or whether a built-in node can perform the same step. Keep a record of any extension you add so the next session starts with the same dependencies.
+
+### A small preview works but the final export runs out of memory
+
+Test one image at the delivery resolution before you queue all the variations. Reducing the batch size can help. If one full-size image still exceeds the available memory, check a larger GPU configuration against the same graph.
+
+## Compare costs per approved image
+
+Glows.ai bills on-demand GPU compute by the second. That gives a studio a straightforward way to compare the cost of a short editing session with a longer batch run.
+
+Imagine that preparing the files and rendering six candidates takes 36 billable minutes. Three candidates pass review. Each approved image took an average of 12 billable minutes, or one fifth of the hourly compute rate. If only two pass, the average rises to 18 minutes per approved image. These are planning examples. Track storage and other applicable costs separately.
+
+For the next brief, keep the image name, graph, original input, model filenames and accepted exports together. Download them or save them to persistent storage before releasing the instance. That small project folder can spare the next editor a round of guesswork.
+
+Start with the [Glows.ai on-demand GPU options](https://glows.ai/product/on-demand-cloud), choose the image that matches your workflow and bring one photo you know well enough to judge.
