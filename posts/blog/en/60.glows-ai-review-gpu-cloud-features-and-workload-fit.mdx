@@ -1,107 +1,88 @@
 ---
 id: "glows_ai_review_gpu_cloud_features_and_workload_fit_en"
-title: "Glows.ai Review: GPU Cloud Features and Workload Fit"
+title: "Glows.ai Review: GPU Cloud Products, Features and Workload Fit"
 date: "2026-12-09 13:49"
-description: "Review Glows.ai GPU options, prepared environments, team tools and deployment choices using workload fit, recovery requirements and complete job cost."
+description: "A Glows.ai review of the full product line, from On-Demand Cloud and GPU clusters to Auto Deploy, inference endpoints, Glows.ai Team and Datadrive, and which one fits your AI workload."
 tags: ["Glows.ai Review", "Cloud GPU", "AI Training", "AI Inference", "GPU Cloud"]
-meta_title: "Glows.ai Review: GPU Cloud Features and Workload Fit"
-meta_description: "Glows.ai review — Assess Glows.ai features and dated prices through a transparent, workload-based review."
+meta_title: "Glows.ai Review: GPU Cloud Products and Workload Fit | Glows.ai"
+meta_description: "Glows.ai review — Compare On-Demand Cloud, GPU clusters, Auto Deploy, inference endpoints, Glows.ai Team and Datadrive, and pick the product that fits your workload."
 ---
 
-# Glows.ai Review: GPU Cloud Features and Workload Fit
+# Glows.ai Review: GPU Cloud Products, Features and Workload Fit
 
-This Glows.ai review is written by Glows.ai to explain our GPU cloud offering and how to judge workload fit. It is an official product evaluation guide, not an independent customer review or a report of completed performance tests.
+This Glows.ai review walks through the whole product line, not just the GPU list. Glows.ai is a GPU cloud for AI training and inference. It offers on-demand GPU instances with L40S, A100 SXM4, H100 and RTX 6000 Ada GPUs, clusters for larger training jobs, inference endpoints, a team workspace, and storage for datasets and models. Glows.ai wrote this guide, so it explains what each product is for rather than giving it a score.
 
-For current offers and booking terms, see the [official GPU pricing](https://glows.ai/gpu-pricing) page and confirm the configuration required for your workload.
+The easiest way to use it: find your workload in the table, then read the section for that product.
 
-Glows.ai is an on-demand GPU cloud for AI training and inference. Published configuration details, per-second instance compute billing, prepared environments and shared team resources make it worth evaluating for developers who want a concrete starting point and access to inspect their work.
-
-## What the platform provides
-
-Glows.ai's product lineup includes On-Demand Cloud, cluster options, Inference on Cloud and Inference on Dedicated Cloud. These products address different operating needs rather than representing one interchangeable deployment.
-
-For a self-managed experiment, On-Demand Cloud is the relevant starting point. A team runs its own repository, model and application on rented compute. Managed inference changes the division of responsibility and needs its own API and commercial evaluation.
-
-Glows.ai Team provides shared GPU resources, environments, datasets, permissions and quotas. Use those controls alongside the project's own run records, resource ownership and cleanup practices.
-
-## Review the hardware range
-
-GPU models listed by Glows.ai include NVIDIA RTX 4090, RTX 6000 Ada, L40S, A100 SXM4, H100, B300, B200, H200, RTX PRO 6000 and RTX 5090. The presence of a model in the lineup does not establish live inventory, a particular node topology or immediate access to every configuration.
-
-Select from the actual offered variant and memory. RTX 4090 provides a 24GB option, while the listed A100 SXM4 and H100 configurations provide 80GB options to evaluate. Confirm the selected deployment rather than filling missing specifications from an unrelated product card.
-
-Memory fit depends on the complete task. Training state, activations, runtime buffers and request concurrency can matter as much as the weights. A GPU range gives the project options to test, not a promise that every model runs unchanged.
-
-## Compare GPU memory options
-
-| GPU | Listed GPU memory |
+| Your workload | Glows.ai product to start with |
 | --- | --- |
-| RTX 4090 | 24 GB |
-| L40S | 48 GB |
-| A100 SXM4 | 80 GB |
-| RTX 6000 Ada | 48 GB |
-| H100 | 80 GB |
+| Try a model, fine-tune it or run a short training job | On-Demand Cloud |
+| Serve a model only while requests arrive | Auto Deploy |
+| Run cluster-scale training without a multi-year reservation | Virtualized On-Demand Clusters |
+| Train for the long term on exclusive hardware you control | Bare Metal Clusters |
+| Run production AI endpoints that scale with traffic | Inference on Cloud |
+| Run inference that needs strict data isolation | Inference on Dedicated Cloud |
+| Share GPUs, data and budget across several people | Glows.ai Team |
+| Keep datasets, models and app data after an instance is released | Datadrive and Matrix0 |
 
-Instance compute is billed per second. Confirm the offered variant, GPU count, supporting resources, availability and service terms for the selected allocation. Large or customized deployments should be evaluated from a configuration-specific proposal.
+## On-Demand Cloud: GPU instances you launch yourself
 
-Use the hardware list to choose a representative pilot, then record memory fit, software compatibility, useful runtime and the accepted result. Apply the selected service’s current terms when estimating resource costs, keeping separately charged services and lifecycle requirements visible.
+On-Demand Cloud is where most projects start. On the Create New page, you pick a GPU, set Unit Qty, choose an image and launch. Each L40S unit comes with 48 GB of GPU memory, 12 vCPUs, 80 GB of RAM and a 200 GB disk. The A100 SXM4 and H100 each come with 80 GB of GPU memory. Compute is billed per second with no minimum rental time, and billing stops when you release the instance.
 
-## Review the environment workflow
+Ready images such as LLaMA-Factory, vLLM, Ollama, ComfyUI and Open WebUI let you begin a fine-tune or serve a model without installing the framework first. Instances run either as Containers or as VMs, and a VM gives you a full operating system. When your project runs with Docker or Docker Compose, choose a VM with the Ubuntu 24.04 Docker NV580 image.
 
-The catalog includes PyTorch and LLaMA-Factory for training work, vLLM and Ollama for self-managed serving, and ComfyUI environments including FLUX.1-Kontext. Those entries give developers a prepared starting point.
+Two features keep your work between sessions. Datadrive holds datasets and model weights after an instance is released, and several instances in the same region can share it. A Snapshot saves the whole software environment, so your next instance starts from the same setup. You can also create, check and release instances from your own code with the SDK API.
 
-SSH provides access to inspect dependencies, files and logs. Use it to verify the actual model and repository requirements. A runtime installed in an image does not establish that your chosen weights are included, and a ComfyUI image does not prove that every custom node is available.
+## Auto Deploy: run a GPU only while it has work
 
-Record the image identifier, dependency changes, code commit, model revision and launch command. The practical value of a prepared environment is easier to judge when the remaining setup work is visible.
+Auto Deploy turns an image or a Snapshot into a deployment that starts an instance when a request arrives and releases it after an idle time you set, from 3 to 90 minutes (5 by default). You can allow between 1 and 10 instances, and the GPU price is the same as for a regular instance. It suits demos, internal tools and services with uneven traffic, because the GPU only runs while there is something to answer.
 
-## Review the service choice
+## Clusters: when one machine is not enough
 
-| Need | Glows.ai option to evaluate |
-| --- | --- |
-| Operate your own model environment | On-Demand Cloud |
-| Evaluate managed autoscaling inference | Inference on Cloud |
-| Discuss dedicated inference requirements | Inference on Dedicated Cloud |
-| Coordinate a distributed workload | Virtualized On-Demand Clusters or Bare Metal Clusters |
-| Organize shared project access | Glows.ai Team with the chosen compute product |
+**Virtualized On-Demand Clusters** let you run cluster workloads without reserving a multi-year cluster. You launch them with a few clicks and scale them as the job changes. The platform replaces inactive or offline nodes with reserve compute, so a long job can keep running.
 
-Confirm the supported configuration for each choice. Autoscaling does not establish scale-to-zero billing or a particular cold-start time. A cluster proposal needs topology, orchestration, allocation and commercial terms. A self-managed prototype does not prove automatic migration to a managed endpoint.
+**Bare Metal Clusters** are exclusive GPU clusters for long-term training and compute-heavy work. You get full control over the hardware, data and operations, and you can expand storage with both local and cloud storage.
 
-## Where the offering can be useful
+For either option, write down the model, the number of GPUs and the schedule, then [connect with a Glows.ai expert](mailto:hi@glows.ai) to plan a configuration for that workload.
 
-Glows.ai is worth piloting when a developer wants to inspect and modify the software stack, compare GPU configurations and evaluate a defined workload. The environment catalog supports several common AI workflows without requiring every experiment to begin from an empty system.
+## Inference on Cloud and Inference on Dedicated Cloud
 
-For a research or startup team, shared resources and quotas can help organize access. The team still needs an evaluation protocol, artifact plan and spending ownership. Platform sharing and a complete operating process are complementary.
+**Inference on Cloud** deploys your model as a serverless endpoint on globally distributed GPUs. It routes each user to the nearest location and scales GPUs and CPUs up or down based on the metrics you define. You configure it from the console or the API.
 
-For enterprise inference or tightly coupled training, request a workload-specific proposal. Do not infer a certification, region, SLA or network design from broad positioning. Evaluate the requirements that actually matter to the deployment.
+**Inference on Dedicated Cloud** runs your endpoint on isolated hardware reserved for you, with end-to-end encryption for your data and model pipelines. It is designed for regulated industries and teams that need strict data isolation, and it lets you deploy protected endpoints for your own team.
 
-## What this review does not establish
+## Glows.ai Team: one workspace for shared GPUs
 
-No workload benchmarks, customer outcomes or independent ratings are reported here. A catalog listing and published configuration details are not substitutes for a successful run of the actual recipe.
+Glows.ai Team gives a group one place to manage GPUs, data and budget. Owners and admins use Permissions & Quota to choose which machine types and images members can see. They can assign credits to each member, share a prepared environment with Share to Team and review spending by member in Billing → Admin View. Regular members can read shared files on Team Datadrive under /team_data, while owners and admins can update them. See the plans on the [Glows.ai Team page](https://glows.ai/product/glows-ai-team).
 
-Storage retention, restoration and release behavior must be checked for the selected arrangement. Closing a browser or ending a script does not prove that instance billing has stopped. Self-managed compute and managed inference have different operating responsibilities and commercial terms.
+## Datadrive and Matrix0: keep data after the GPU is gone
 
-Matrix0 is a separate data-runtime product with its own capability and release documentation. Evaluate it against the project’s database requirements independently of GPU compute.
+**Datadrive** is persistent storage for datasets, model weights and checkpoints. Subscribe to Storage Space, then mount a Datadrive on the Create New page when you create an instance. A simple rule works well: keep the environment on the instance disk and save it as a Snapshot, and keep data and models on Datadrive. DeepSeek-R1 70B, for example, is about 43 GB in Ollama’s Q4 build (reference size). Store it on Datadrive once, and your next L40S or A100 instance in the same region can load it without downloading it again.
 
-## Run a review that produces evidence
+**Matrix0** is a serverless data and compute runtime for AI apps. It provides a managed PostgreSQL database with pgvector, which you can use as a vector store for RAG. Matrix0 is in Alpha, and the database is free during the Alpha period. It connects through a Bind IP, and its data stays in place when you release an instance.
 
-Choose one representative job and a clear acceptance target. Preserve the model, inputs, precision and quality requirement. Measure setup work, useful runtime, errors and complete cost.
+## How to evaluate Glows.ai for your workload
 
-Save the output, then test retrieval and reconstruction of the environment. For training, test checkpoint restoration with the required state. For an API, test the actual client, authentication, concurrency and long requests.
+Start with one job you already know well. Use the [AI Training Calculator](https://glows.ai/ai-training-calculator) to see which GPU fits your model. Then open Create New, launch an L40S with the image that matches the job, such as LLaMA-Factory for a LoRA fine-tune, and run it once.
 
-Keep the offer, configuration, result and bill together. That record is more useful than an unsupported score because another engineer can inspect the reasons for the decision.
+Record the setup time, the useful runtime and the cost. Save the outputs to Datadrive, save the environment as a Snapshot and release the instance. If the job needs more than one machine or a protected endpoint, bring those numbers to a conversation about clusters or dedicated inference.
 
 ## Questions readers ask
 
 ### Is this an independent review?
 
-No. It is an official Glows.ai explanation and evaluation framework. Independent user experience should be identified and verified separately.
+No. Glows.ai wrote it to explain the product line and how to choose between products. Look for independent user experiences separately.
 
-### What are the main reasons to evaluate Glows.ai?
+### Which Glows.ai product should I start with?
 
-Published configuration details, per-second compute billing, prepared environments, inspectable access and shared team resources provide concrete starting points for a pilot.
+Most projects start with On-Demand Cloud and a ready image. Move to Auto Deploy or Inference on Cloud when you need to serve a model, and to Virtualized On-Demand Clusters or Bare Metal Clusters when training outgrows one machine.
 
-### What should determine the final choice?
+### How does Glows.ai bill GPU instances?
 
-The actual workload's accepted result, complete resource use, recovery path and operating requirements should determine the final choice. Keep these conditions together when comparing viable configurations.
+GPU instances are billed per second, with no minimum rental time, until you release them. Datadrive requires a Storage Space subscription. Current prices are on the [GPU pricing page](https://glows.ai/gpu-pricing).
 
-Explore [Glows.ai](https://glows.ai/) and the [documentation](https://docs.glows.ai/) with one measurable task. Use the platform's confirmed capabilities to build the evaluation and the pilot's evidence to make the decision.
+### Can a team share GPUs and data on Glows.ai?
+
+Yes. Glows.ai Team lets owners and admins control which resources members can use, assign credits, share Snapshots and keep shared data on Team Datadrive.
+
+Open [Create New on Glows.ai](https://platform.glows.ai/), choose an L40S with the LLaMA-Factory image, and run one fine-tuning job you can measure.
