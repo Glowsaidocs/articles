@@ -1,0 +1,98 @@
+---
+id: "preinstalled_ollama_deepseek_gpu_cloud_client_guide_en"
+title: "GPU cloud with preinstalled Ollama and DeepSeek"
+date: "2026-12-22 13:42"
+description: "Choose a Glows.ai Ollama or DeepSeek image, verify model tags and digests, test the chat API and compare latency before moving your application to a cloud GPU."
+tags: ["Blog", "Cloud GPU", "Ollama", "DeepSeek", "LLM API"]
+meta_title: "GPU Cloud with Preinstalled Ollama and DeepSeek | Glows.ai"
+meta_description: "GPU cloud with preinstalled Ollama and DeepSeek"
+---
+
+# GPU cloud with preinstalled Ollama and DeepSeek
+
+Your app already calls Ollama on a laptop. You want to move a DeepSeek workload onto a cloud GPU and keep the same client code. Which image should you launch?
+
+Glows.ai offers prebuilt Ollama environments, including Ollama with Open WebUI, and separate DeepSeek-R1 application images. If your app calls Ollama’s native chat API, start with an Ollama image and verify the exact DeepSeek tag on that server. If you want to try a particular DeepSeek build and can choose the client, start with the model image and check how it serves requests.
+
+The choice comes down to which part of your application has to stay the same.
+
+## Choose the image around your first request
+
+Consider a developer building a search tool for a small documentation site. The app sends a question and a passage to Ollama. It expects a single JSON response and reads the answer from the message field. For this project, the API that receives the request matters just as much as the model that writes the answer.
+
+| What you need to keep | Where to start on Glows.ai | What to verify |
+| --- | --- | --- |
+| An existing Ollama client | An Ollama environment | The server responds to /api/chat and lists the required model tag. |
+| A browser interface for exploring models | Ollama with Open WebUI | The interface connects to the server that holds your chosen model. |
+| A particular DeepSeek build | A matching DeepSeek-R1 image | The listed variant, quantization and serving interface match the project. |
+
+The [Glows.ai image guide](https://glows.ai/article/ollama_deepseek_cloud_gpu_en) lists DeepSeek-R1 32B and 70B Q4 options, as well as a Distill-Llama 70B entry. Check the current image description for the exact model and GPU requirements.
+
+If you need a GPU cloud with preinstalled Ollama and DeepSeek together, look for an image description that explicitly lists both the runtime and your chosen weights. You can also check a fresh instance before the first request. That takes one inventory query.
+
+## Check what the app can actually see
+
+Run the following commands in a shell on the GPU instance, with the Ollama service running locally on its default port. The address below refers to the machine where you run the command. Run it on your laptop and you may end up inspecting the laptop’s models again.
+
+```bash
+curl -fsS http://localhost:11434/api/tags
+```
+
+Look in the returned models array for the exact name your application will send. Save its digest and quantization level when available. A tag is convenient for configuration. A digest helps you check whether two deployments use the same model build.
+
+To check what the image supplied, inspect a fresh instance before attaching an existing model cache or running a command that could fetch weights. If the tag is absent, decide whether to download it or select another image.
+
+If Open WebUI shows a model that the API cannot find, compare the server address in the interface with the one your application uses. A browser tab can point to a different Ollama server. Check the [model list returned by the API](https://docs.ollama.com/api/tags) at your application’s destination before downloading a second copy of the weights.
+
+## Send a request your application understands
+
+For a small example, use [deepseek-r1:1.5b](https://ollama.com/library/deepseek-r1:1.5b), a distilled model. It is useful for checking the client connection. Test your intended model separately before making a hardware decision.
+
+If you want to use this example and the tag is missing, check the model card and free disk space, then download it on the same server. Skip this step if the tag is already listed.
+
+```bash
+ollama pull deepseek-r1:1.5b
+```
+
+Now give the model one sentence from a fictional help center and ask a question that the sentence answers.
+
+```bash
+curl -fsS http://localhost:11434/api/chat \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "deepseek-r1:1.5b",
+    "messages": [{
+      "role": "user",
+      "content": "Returns close after 14 days. Can I return on day 20?"
+    }],
+    "stream": false
+  }'
+```
+
+With streaming disabled, your client receives a single JSON response. Check that the request completed and that your app can read message.content. A useful answer should explain why day 20 falls outside the stated return window. This one request checks the connection and response format. It tells you very little about accuracy across the rest of your help center.
+
+## Compare a first request with a busy minute
+
+For the documentation app, the next question is how the service behaves when two readers search at once. Keep the model digest and generation settings fixed for three short tests.
+
+### First request after loading the service
+
+Record the time from sending the request to receiving the complete answer. The [Ollama chat API](https://docs.ollama.com/api/chat) also reports timing fields such as load_duration and total_duration in nanoseconds. Divide by one billion to convert them to seconds. A large load time can explain a slow first answer even when later requests feel quick.
+
+### A longer passage from the same help center
+
+Repeat the question with a realistic passage that includes exceptions and unrelated text. Check whether the model still finds the right rule. Record the prompt length, answer length and elapsed time. This is a better guide to your application’s memory needs than a one-sentence prompt.
+
+### Two requests that overlap
+
+Send two different questions at nearly the same time. Compare the response time for each with its single-request result. Run ollama ps while the model is loaded to inspect processor placement. If latency jumps, check for queuing and CPU offload before deciding to move to a larger GPU.
+
+Glows.ai’s on-demand instances and per-second compute billing make it practical to try a second GPU for the same short test. Include model setup and idle time when comparing session costs. For an app with occasional traffic, those minutes can materially change the cost per useful answer.
+
+## Can I keep the same Ollama client?
+
+Yes, if the cloud service supports the API calls and model tag your client uses. Set the client’s base URL to a securely reachable endpoint and test it from the application itself. For a private development session, use a protected connection such as an SSH tunnel. Keep the unauthenticated local Ollama service off the public internet.
+
+For the search app, the most useful result is a saved request that works from the actual client. Keep it with the model digest, image name and test results. The next time you change GPUs, you have a direct way to check whether the application still behaves as expected.
+
+[Explore Glows.ai on-demand GPU environments](https://glows.ai/product/on-demand-cloud)
