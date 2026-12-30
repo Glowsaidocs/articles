@@ -1,0 +1,87 @@
+---
+id: "l40s_cloud_gpu_hourly_rental_price_en"
+title: "L40S cloud GPU hourly rental price"
+date: "2026-12-28 14:01"
+description: "Estimate L40S rental costs on Glows.ai using December 2026 rates, a practical 48 GB memory budget and cost per accepted result, with comparisons to other GPU options."
+tags: ["Blog", "Cloud GPU", "L40S", "GPU Pricing", "Inference"]
+meta_title: "L40S Cloud GPU Hourly Rental Price | Glows.ai"
+meta_description: "L40S cloud GPU hourly rental price"
+---
+
+# L40S cloud GPU hourly rental price
+
+The NVIDIA L40S 48GB costs 0.83 credits per hour on Glows.ai, equivalent to US$0.83 per GPU-hour for a single-GPU instance as of December 2026. The listed configuration includes 12 vCPUs, 80 GB of system RAM and 200 GB of storage. Glows.ai bills on-demand GPU compute by the second.
+
+At that rate, a three-hour session costs US$2.49 in compute. Whether the L40S is a good rental for your project depends on what you can finish in those hours and how much time the 48 GB of GPU memory saves you.
+
+## How much does an L40S cost for a short job?
+
+The [Glows.ai rate card](https://glows.ai/gpu-pricing) lists hourly prices in credits. One credit equals US$1. For one L40S, multiply 0.83 by the number of billable seconds and divide by 3,600. The amounts below are rounded to the nearest cent for planning.
+
+| Billable duration | Calculation | Estimated compute cost |
+| --- | --- | --- |
+| 20 minutes | 0.83 × 1,200 ÷ 3,600 | US$0.28 |
+| 90 minutes | 0.83 × 1.5 | US$1.25 |
+| 3 hours | 0.83 × 3 | US$2.49 |
+| 8 hours | 0.83 × 8 | US$6.64 |
+| 40 hours | 0.83 × 40 | US$33.20 |
+
+A team running eight hours a day for five days would use the last row. Leaving one instance running around the clock for those same five days would mean 120 billable hours, or US$99.60 in compute.
+
+For a fair monthly budget, decide whether your users need a live service outside working hours. Include any separately billed storage or other services. A scheduled overnight batch and an always-available API can use the same GPU and produce very different invoices.
+
+### What should you compare on a rental listing?
+
+Look for the exact L40S designation, the GPU count and the rental terms. The L40 and L40S are distinct products. If a quote depends on reserving capacity for a month, work out the total commitment before comparing it with a short on-demand session. For interruptible offers, include the time to restore a checkpoint and repeat any lost work.
+
+## What does 48 GB buy you?
+
+A common reason to rent an L40S is a workload that almost fits on a smaller card. The model loads, the first request succeeds, and then a second user sends a long document. That is when the additional memory can start to matter.
+
+## A practical memory budget for a document service
+
+Imagine a small team extracting renewal dates from contracts. Each request includes a contract, a short instruction and space for the generated answer. Several requests may arrive together at the end of the month.
+
+A rough first estimate for a model with 14 billion parameters stored at two bytes per parameter is 28 GB of raw weights in decimal units. That figure alone exceeds the advertised capacity of a 24 GB card. On a 48 GB L40S, there is room to investigate the remaining memory needs without immediately changing weight precision.
+
+The serving engine also needs memory for active sequences, runtime buffers and temporary operations. The amount depends on the architecture and serving settings. You cannot infer the number of simultaneous contracts the GPU can process by subtracting 28 from 48.
+
+### What should the first rental measure?
+
+Start with one short document and check the returned renewal date against a known answer. Run a longer contract containing an amendment that changes the date. Then send a mix of both documents at the busiest arrival rate you expect.
+
+Track the percentage of correct extractions, peak GPU memory and how long each user waits. A response that quotes the original date instead of the amendment counts as a failure even if the model returned it quickly.
+
+Glows.ai offers preconfigured vLLM environments for supported models. The [deployment walkthrough](https://glows.ai/article/deploy_vllm_openai_compatible_api_en) explains how to check the endpoint before connecting an application. Keep the test documents synthetic or approved for use in the selected environment.
+
+### What is the cost per accepted result?
+
+At the listed rate, a three-hour trial costs US$2.49 in GPU compute. If the team accepts 300 extractions, that works out to US$0.0083 per accepted result. If only 150 pass review, the cost doubles to US$0.0166 each.
+
+These are hypothetical volumes. The useful number comes from counting the results your own application can use. Include the time spent loading the model, handling retries and waiting for work while the instance is allocated.
+
+## How does the L40S compare with other Glows.ai rentals?
+
+The December 2026 single-GPU rates offer three useful comparisons. Start with configurations that can actually complete the same task and meet the same quality requirements.
+
+### L40S or RTX 4090?
+
+The GeForce RTX 4090 has 24 GB of GPU memory and lists at US$0.49 per hour. If the entire workload fits, it is a sensible lower-cost candidate. At the published rates, a job taking one hour on the L40S would have to take more than about 102 minutes on the RTX 4090 for the L40S to cost less in compute.
+
+### L40S or RTX 6000 Ada?
+
+The RTX 6000 Ada also has 48 GB of GPU memory. Its listed rate is US$0.72 per hour with 100 GB of storage, compared with 200 GB on the L40S configuration. If both fit your workload, test the same input on each. Check how much local space the model cache and temporary files occupy, especially if you switch between model revisions.
+
+### L40S or A100 80GB?
+
+The A100 SXM4 80GB lists at US$1.20 per hour. It is worth a trial when longer inputs or more simultaneous requests exceed the L40S memory budget. Compare successful requests per hour under the same latency target before committing to the higher rate.
+
+### Should you reserve capacity?
+
+Use a few weeks of actual billable hours first. A service that runs all day with stable demand is a better candidate for a capacity discussion than a document team with one peak at the end of each month. Ask for a quote that specifies the GPU quantity and term, then compare the full amount with your observed on-demand spend.
+
+## How to keep the invoice close to your estimate
+
+Choose one L40S in [Create New](https://docs.glows.ai/docs/create-new) and confirm the rate and attached resources. Prepare the inputs before allocating the instance. If the same files are used every day, check whether persistent storage would save enough setup time to justify its separate cost.
+
+After the job, verify the exported results and release the instance. Check the transaction in [Billing](https://docs.glows.ai/docs/billing). For recurring work, save the duration and accepted output count next to the invoice. Those two figures turn the hourly price into a budget you can reuse.
