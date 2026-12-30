@@ -1,0 +1,86 @@
+---
+id: "a100_80gb_hourly_rental_training_pilot_en"
+title: "rent A100 80GB by the hour"
+date: "2026-12-30 17:58"
+description: "Plan an A100 SXM4 80GB rental on Glows.ai using December 2026 pricing, memory and storage checks, and a short training pilot to estimate full-run compute cost."
+tags: ["Blog", "Cloud GPU", "A100", "GPU Pricing", "Model Training"]
+meta_title: "Rent A100 80GB by the Hour | Glows.ai"
+meta_description: "Rent A100 80GB by the hour"
+---
+
+# rent A100 80GB by the hour
+
+Glows.ai lists a single NVIDIA A100 SXM4 80GB instance at 1.20 credits per hour, equivalent to US$1.20 per GPU-hour, as of December 2026. The configuration includes 16 vCPUs, 80 GB of system RAM and 100 GB of storage. On-demand GPU compute is billed by the second.
+
+For a developer who needs a larger GPU for one experiment, that means a 45-minute billable session costs US$0.90 in compute. You can use the first session to answer a specific question before budgeting for the full run. Will the longest training example fit at the precision and sequence length you want to use?
+
+## What does an A100 80GB session cost?
+
+The [Glows.ai pricing page](https://glows.ai/gpu-pricing) quotes rates in credits per hour. One credit equals US$1. For the single-GPU configuration above, an instance-hour and a GPU-hour cover the same amount of compute.
+
+| Billable time | Compute charge | Example use of the budget |
+| --- | --- | --- |
+| 15 minutes | US$0.30 | Check that the environment can load the model. |
+| 45 minutes | US$0.90 | Run a short training and validation cycle. |
+| 2 hours 30 minutes | US$3.00 | Compare two settings under a fixed time budget. |
+| 8 hours | US$9.60 | Set a spending target for a longer experiment. |
+
+These are budget windows. The time a particular model takes depends on its size, training method, input lengths and data pipeline. Separate storage and other applicable services can add to the bill.
+
+### Why does the SXM4 label matter?
+
+An A100 80GB listing might describe a PCIe card, an SXM module or one GPU’s share of a server that you must rent in full. Check the form factor, the number of GPUs you can order and the total hourly charge at checkout.
+
+If an offer requires eight GPUs, multiply the quoted per-GPU rate by eight before comparing it with the cost of renting one A100. A single-GPU experiment benefits directly from the ability to select one unit on Glows.ai.
+
+## What should you check before starting the clock?
+
+Consider a team fine-tuning a model on long support conversations. The team has already run short examples on a smaller card. It wants to know whether an A100 with 80 GB of GPU memory can handle the longest conversations without cutting off the part where the customer explains the problem.
+
+First, prepare a small sample that includes the longest examples, typical examples and the actual validation step. Keep the tokenizer, precision, optimizer and intended microbatch size fixed. If you use adapters, record the adapter settings and which parameters remain trainable.
+
+Next, check three separate capacity limits on the [listed configuration](https://glows.ai/gpu-pricing).
+
+### GPU memory
+
+The A100 has 80 GB of GPU memory for weights, activations, gradients, optimizer state where applicable and temporary allocations. A model that loads successfully can still run out of memory during the first backward pass or optimizer step. Include both in the pilot.
+
+### System RAM
+
+The listed 80 GB of host memory serves a different purpose. Tokenization, data workers and checkpoint loading can consume it. Watch host memory during startup and the first few batches. If workers are holding several copies of the same examples, reducing their number may help.
+
+### Storage
+
+The single-GPU instance lists 100 GB of storage. Estimate the combined size of the model files, caches, dataset and saved checkpoints. Leave room for the next checkpoint while the previous one still exists.
+
+If you need to reuse files across sessions, consider placing them on [Glows.ai Datadrive](https://docs.glows.ai/docs/datadrive) in the intended region. Check that the mount and available capacity match the job before launching training.
+
+## Launch the smallest useful experiment
+
+In [Create New](https://docs.glows.ai/docs/create-new), choose the A100 SXM4 80GB configuration and set the GPU quantity to one. Pick a compatible framework image and confirm the quoted rate. Once the instance is running, check the visible hardware and start the prepared sample.
+
+## Turn a short pilot into an estimate for the full job
+
+Separate one-time setup from repeated work. Model loading and the first compiled step can take longer than later steps. Record those minutes once, then measure a stretch of ordinary training steps that reflects the mix of input lengths in your dataset.
+
+Imagine a pilot with eight minutes of startup, a steady pace of 100 steps every four minutes and twelve minutes reserved for final validation and export. A 2,000-step run at that pace would spend 80 minutes training. Adding the other 20 minutes gives 100 billable minutes and an estimated US$2.00 compute charge at the December rate.
+
+That example illustrates the calculation. Substitute your measured timings and add any intermediate evaluations or checkpoint writes. If the full dataset contains a higher proportion of long examples than the pilot, measure those batches separately before projecting the total.
+
+One more timing check is worth doing if you compare GPUs. Start the timer at the same point for both configurations. A run that reads from a warm local cache will have a head start over a fresh instance downloading every file. Report the startup and steady training times separately so a teammate can estimate both the first run and a repeat.
+
+## What would justify a longer rental?
+
+A useful result includes a completed training step, a validation score and a checkpoint that loads correctly. If the configuration meets those conditions, the next question is how often you expect to repeat the job.
+
+For a one-off experiment, save the run configuration and export the checkpoint. For recurring work, keep the model revision, environment and data versions together. That way, the next session can begin with the same settings and a clear expectation for runtime.
+
+### Can I rent for less than an hour?
+
+Glows.ai displays an hourly rate and meters on-demand compute by the second. Multiply the billable seconds by the hourly rate and divide by 3,600. For example, 1,500 billable seconds at US$1.20 per hour amount to US$0.50 in compute.
+
+### What happens when training finishes?
+
+A completed training process can leave an allocated instance running. Verify that the exported files open from their destination, then use [My Instance](https://docs.glows.ai/docs/my-instance) to release the resources and check the resulting status. Review the charge in Billing.
+
+If your next experiment needs more memory for just a few hours, start with the [current A100 listing](https://glows.ai/gpu-pricing) and bring one hard batch. Its measured behavior will tell you far more about the rental you need than a model size alone.
